@@ -376,7 +376,7 @@ private fun setupBackHandler() {
             .setCancelable(false)
             .show()
     }
-    private fun showErrorPage(title: String, message: String) {
+private fun showErrorPage(title: String, message: String) {
         val errorHtml = """
             <!DOCTYPE html>
             <html lang="id">
@@ -420,12 +420,12 @@ private fun setupBackHandler() {
                     <div class="icon">\uD83D\uDCE1</div>
                     <h1>""" + title + """</h1>
                     <p>""" + message + """</p>
-                    <button class="btn" onclick="window.location.reload()">Coba Lagi</button>
+                    <button class="btn" onclick="Android.retry()">Coba Lagi</button>
                 </div>
             </body>
             </html>
         """.trimIndent()
-        webView.loadDataWithBaseURL(null, errorHtml, "text/html", "UTF-8", null)
+        webView.loadDataWithBaseURL(homeUrl, errorHtml, "text/html", "UTF-8", null)
     }
     private fun handleDeepLink(intent: Intent?) {
         val uri = intent?.data ?: return
@@ -434,7 +434,7 @@ private fun setupBackHandler() {
         }
     }
 
-    inner class NervaBridge {
+inner class NervaBridge {
         @JavascriptInterface
         fun showToast(message: String) {
             runOnUiThread {
@@ -461,6 +461,13 @@ private fun setupBackHandler() {
                 putExtra(Intent.EXTRA_TEXT, text)
             }
             startActivity(Intent.createChooser(shareIntent, "Bagikan melalui"))
+        }
+
+        @JavascriptInterface
+        fun retry() {
+            runOnUiThread {
+                loadHomeUrl()
+            }
         }
     }
 }
