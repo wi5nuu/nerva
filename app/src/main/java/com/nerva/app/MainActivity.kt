@@ -107,12 +107,22 @@ private var pendingDeepLink: String? = null
         }
     }
 
-    override fun onNewIntent(intent: Intent) {
+override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         handleDeepLink(intent)
     }
 
-override fun onDestroy() {
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        webView.saveState(outState)
+    }
+
+    override fun onRestoreInstanceState(savedInstanceState: Bundle) {
+        super.onRestoreInstanceState(savedInstanceState)
+        webView.restoreState(savedInstanceState)
+    }
+
+    override fun onDestroy() {
         loadingTimeoutHandler.removeCallbacks(loadingTimeoutRunnable)
         networkCallback?.let {
             val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
