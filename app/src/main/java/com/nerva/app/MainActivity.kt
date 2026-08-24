@@ -110,8 +110,9 @@ class MainActivity : AppCompatActivity() {
         handleDeepLink(intent)
     }
 
-    override fun onDestroy() {
+override fun onDestroy() {
         loadingTimeoutHandler.removeCallbacks(loadingTimeoutRunnable)
+        webView.destroy()
         super.onDestroy()
     }
 
