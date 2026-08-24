@@ -275,7 +275,7 @@ override fun onReceivedSslError(
                         progressBar.visibility = View.GONE
                     }
                 }
-                override fun onShowFileChooser(
+override fun onShowFileChooser(
                     webView: WebView?,
                     filePathCallback: ValueCallback<Array<Uri>>?,
                     fileChooserParams: FileChooserParams?
@@ -284,6 +284,8 @@ override fun onReceivedSslError(
                     val intent = fileChooserParams?.createIntent() ?: Intent(Intent.ACTION_GET_CONTENT).apply {
                         addCategory(Intent.CATEGORY_OPENABLE)
                         type = "*/*"
+                        putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
+                        putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("image/*", "application/pdf"))
                     }
                     fileUploadLauncher.launch(intent)
                     return true
