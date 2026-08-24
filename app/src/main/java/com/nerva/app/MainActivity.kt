@@ -41,6 +41,7 @@ class MainActivity : AppCompatActivity() {
     private var isShowingErrorPage = false
 private var pendingDeepLink: String? = null
     private var networkCallback: ConnectivityManager.NetworkCallback? = null
+    private var backPressCallback: OnBackPressedCallback? = null
 
     // Loading timeout
     private val loadingTimeoutHandler = Handler(Looper.getMainLooper())
@@ -117,6 +118,7 @@ override fun onDestroy() {
             val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
             cm.unregisterNetworkCallback(it)
         }
+        backPressCallback?.remove()
         webView.destroy()
         super.onDestroy()
     }
@@ -319,8 +321,8 @@ private fun setupConnectivityListener() {
             cm.registerDefaultNetworkCallback(networkCallback!!)
         }
     }
-    private fun setupBackHandler() {
-        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+private fun setupBackHandler() {
+        backPressCallback = object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 if (webView.canGoBack()) {
                     webView.goBack()
@@ -334,7 +336,8 @@ private fun setupConnectivityListener() {
                     }
                 }
             }
-        })
+        }
+        onBackPressedDispatcher.addCallback(this, backPressCallback!!)
     }
 
     private fun isNetworkAvailable(): Boolean {
