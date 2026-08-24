@@ -125,9 +125,8 @@ override fun onDestroy() {
     private fun setupWebView() {
         isShowingErrorPage = false
         webView.apply {
-            settings.javaScriptEnabled = true
+settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
-            settings.databaseEnabled = true
             settings.builtInZoomControls = true
             settings.displayZoomControls = false
             settings.setSupportZoom(true)
