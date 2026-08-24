@@ -363,18 +363,20 @@ private fun setupBackHandler() {
         }
     }
 
-    private fun showNoConnectionDialog() {
+private fun showNoConnectionDialog() {
         progressBar.visibility = View.GONE
-        AlertDialog.Builder(this)
+        val dialog = AlertDialog.Builder(this)
             .setTitle("Tidak Ada Koneksi")
             .setMessage("Nerva memerlukan koneksi internet.\n\nPeriksa:\n" +
                 "\u2022 WiFi/data seluler aktif\n\u2022 Server menyala\n\u2022 URL benar")
             .setPositiveButton("Coba Lagi") { _, _ ->
-                if (isNetworkAvailable()) loadHomeUrl() else showNoConnectionDialog()
+                // Don't recurse - let connectivity listener handle reconnection
+                if (isNetworkAvailable()) loadHomeUrl()
             }
             .setNegativeButton("Tutup Aplikasi") { _, _ -> finish() }
             .setCancelable(false)
-            .show()
+            .create()
+        dialog.show()
     }
 private fun showErrorPage(title: String, message: String) {
         val errorHtml = """
