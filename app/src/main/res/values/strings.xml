@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">Nerva</string>
+    <string name="no_connection_title">Tidak Ada Koneksi</string>
+    <string name="no_connection_message">Nerva memerlukan koneksi internet.\n\nPeriksa:\n\u2022 WiFi/data seluler aktif\n\u2022 Server menyala\n\u2022 URL benar</string>
+    <string name="retry_button">Coba Lagi</string>
+    <string name="close_app_button">Tutup Aplikasi</string>
+    <string name="error_connection_failed">Tidak dapat terhubung ke server.</string>
+    <string name="error_connection_failed_detail">Periksa koneksi internet Anda dan pastikan server menyala.</string>
+    <string name="error_page_not_found">Halaman tidak ditemukan.</string>
+    <string name="error_page_not_found_detail">URL yang diminta tidak tersedia (404).</string>
+    <string name="error_generic">Terjadi kesalahan.</string>
+    <string name="error_server_error">Server Error (500)</string>
+    <string name="error_server_error_detail">Server mengalami gangguan. Silakan coba lagi.</string>
+    <string name="error_not_found">Halaman Tidak Ditemukan (404)</string>
+    <string name="error_not_found_detail">URL tidak tersedia di server.</string>
+    <string name="error_forbidden">Akses Ditolak (403)</string>
+    <string name="error_forbidden_detail">Anda tidak memiliki izin untuk mengakses halaman ini.</string>
+    <string name="error_unauthorized">Tidak Terautentikasi (401)</string>
+    <string name="error_unauthorized_detail">Sesi Anda telah berakhir. Silakan login kembali.</string>
+    <string name="error_client_error">Kesalahan Klien (%1$d)</string>
+    <string name="error_client_error_detail">Permintaan tidak valid. Silakan periksa URL.</string>
+    <string name="error_server_error_generic">Kesalahan Server (%1$d)</string>
+    <string name="error_server_error_generic_detail">Server mengalami gangguan. Silakan coba lagi nanti.</string>
+    <string name="error_timeout_title">Waktu loading habis.</string>
+    <string name="error_timeout_message">Server tidak merespon dalam 30 detik. Periksa koneksi atau coba lagi.</string>
+    <string name="connection_lost_toast">Koneksi internet terputus.</string>
+    <string name="double_tap_exit_toast">Tekan sekali lagi untuk keluar</string>
+    <string name="download_started">Download dimulai... Cek notifikasi.</string>
+    <string name="share_chooser_title">Bagikan melalui</string>
+    <string name="error_page_retry_button">Coba Lagi</string>
+</resources>
