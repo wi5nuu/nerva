@@ -39,7 +39,8 @@ class MainActivity : AppCompatActivity() {
     private var fileUploadCallback: ValueCallback<Array<Uri>>? = null
     private var isPageLoaded = false
     private var isShowingErrorPage = false
-    private var pendingDeepLink: String? = null
+private var pendingDeepLink: String? = null
+    private var networkCallback: ConnectivityManager.NetworkCallback? = null
 
     // Loading timeout
     private val loadingTimeoutHandler = Handler(Looper.getMainLooper())
@@ -112,6 +113,10 @@ class MainActivity : AppCompatActivity() {
 
 override fun onDestroy() {
         loadingTimeoutHandler.removeCallbacks(loadingTimeoutRunnable)
+        networkCallback?.let {
+            val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+            cm.unregisterNetworkCallback(it)
+        }
         webView.destroy()
         super.onDestroy()
     }
@@ -295,10 +300,10 @@ override fun onReceivedSslError(
             }
         }
     }
-    private fun setupConnectivityListener() {
+private fun setupConnectivityListener() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-            cm.registerDefaultNetworkCallback(object : ConnectivityManager.NetworkCallback() {
+            networkCallback = object : ConnectivityManager.NetworkCallback() {
                 override fun onAvailable(network: android.net.Network) {
                     runOnUiThread {
                         if (isShowingErrorPage) loadHomeUrl()
@@ -310,7 +315,8 @@ override fun onReceivedSslError(
                         Toast.makeText(this@MainActivity, "Koneksi internet terputus.", Toast.LENGTH_SHORT).show()
                     }
                 }
-            })
+            }
+            cm.registerDefaultNetworkCallback(networkCallback!!)
         }
     }
     private fun setupBackHandler() {
