@@ -202,7 +202,7 @@ settings.javaScriptEnabled = true
                 }
             }
         }
-                override fun onReceivedHttpError(
+override fun onReceivedHttpError(
                     view: WebView?,
                     request: WebResourceRequest?,
                     errorResponse: WebResourceResponse?
@@ -213,6 +213,10 @@ settings.javaScriptEnabled = true
                         when {
                             statusCode == 500 -> showErrorPage("Server Error (500)", "Server mengalami gangguan. Silakan coba lagi.")
                             statusCode == 404 -> showErrorPage("Halaman Tidak Ditemukan (404)", "URL tidak tersedia di server.")
+                            statusCode == 403 -> showErrorPage("Akses Ditolak (403)", "Anda tidak memiliki izin untuk mengakses halaman ini.")
+                            statusCode == 401 -> showErrorPage("Tidak Terautentikasi (401)", "Sesi Anda telah berakhir. Silakan login kembali.")
+                            statusCode in 500..599 -> showErrorPage("Kesalahan Server ($statusCode)", "Server mengalami gangguan. Silakan coba lagi nanti.")
+                            statusCode in 400..499 -> showErrorPage("Kesalahan Klien ($statusCode)", "Permintaan tidak valid. Silakan periksa URL.")
                         }
                     }
                 }
