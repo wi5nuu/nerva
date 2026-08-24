@@ -155,10 +155,15 @@ settings.javaScriptEnabled = true
             val defaultUA = settings.userAgentString
             settings.userAgentString = "$defaultUA Nerva/$appVersion (Android ${Build.VERSION.RELEASE})"
 
-            CookieManager.getInstance().setAcceptCookie(true)
+CookieManager.getInstance().setAcceptCookie(true)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
                 CookieManager.getInstance().acceptThirdPartyCookies(this)
-                settings.mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
+                // Security: Only allow mixed content in debug builds
+                settings.mixedContentMode = if (isDebug) {
+                    WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
+                } else {
+                    WebSettings.MIXED_CONTENT_NEVER_ALLOW
+                }
             }
 
             setBackgroundColor(android.graphics.Color.parseColor("#1A1A2E"))
@@ -198,7 +203,7 @@ settings.javaScriptEnabled = true
                     ERROR_FILE_NOT_FOUND ->
                         showErrorPage("Halaman tidak ditemukan.", "URL yang diminta tidak tersedia (404).")
                     else ->
-                        showErrorPage("Terjadi kesalahan.", "Kode: " + error?.errorCode + "\n" + error?.description)
+                        showErrorPage("Terjadi kesalahan.", "Kode: " + error?.errorCode + "\n" + (error?.description ?: "Unknown error"))
                 }
             }
         }
@@ -255,13 +260,14 @@ override fun onReceivedSslError(
                             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
                             true
                         }
-                        url.startsWith("intent://") -> {
+url.startsWith("intent://") -> {
                             try {
                                 startActivity(Intent.parseUri(url, Intent.URI_INTENT_SCHEME))
+                                true
                             } catch (e: Exception) {
-                                return false
+                                // fallback: open in WebView
+                                false
                             }
-                            true
                         }
                         !url.startsWith(homeUrl) && url.startsWith("http") -> {
                             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
@@ -273,10 +279,10 @@ override fun onReceivedSslError(
             }
             // WebChromeClient
             webChromeClient = object : WebChromeClient() {
-                override fun onProgressChanged(view: WebView?, newProgress: Int) {
+override fun onProgressChanged(view: WebView?, newProgress: Int) {
                     super.onProgressChanged(view, newProgress)
                     progressBar.progress = newProgress
-                    if (newProgress == 100) {
+                    if (newProgress == 100 && isPageLoaded) {
                         progressBar.visibility = View.GONE
                     }
                 }
@@ -302,14 +308,14 @@ override fun onShowFileChooser(
             addJavascriptInterface(NervaBridge(), "Android")
         }
     }
-    private fun setupSwipeRefresh() {
+private fun setupSwipeRefresh() {
         swipeRefresh.apply {
             setColorSchemeResources(
-                android.R.color.holo_orange_light,
-                android.R.color.holo_blue_light,
-                android.R.color.holo_green_light
+                R.color.nerva_primary,
+                R.color.nerva_primary_light,
+                R.color.nerva_info
             )
-            setProgressBackgroundColorSchemeResource(android.R.color.white)
+            setProgressBackgroundColorSchemeResource(R.color.nerva_dark_blue)
             setOnRefreshListener {
                 if (isShowingErrorPage) {
                     loadHomeUrl()
