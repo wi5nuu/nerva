@@ -44,6 +44,7 @@ private var pendingDeepLink: String? = null
     private var backPressCallback: OnBackPressedCallback? = null
 
     // Loading timeout
+    private const val LOADING_TIMEOUT_MS = 30000L
     private val loadingTimeoutHandler = Handler(Looper.getMainLooper())
     private val loadingTimeoutRunnable = Runnable { showLoadingTimeout() }
 
@@ -171,7 +172,7 @@ settings.javaScriptEnabled = true
             isPageLoaded = false
             isShowingErrorPage = false
             loadingTimeoutHandler.removeCallbacks(loadingTimeoutRunnable)
-            loadingTimeoutHandler.postDelayed(loadingTimeoutRunnable, 30000L)
+            loadingTimeoutHandler.postDelayed(loadingTimeoutRunnable, LOADING_TIMEOUT_MS)
         }
 
         override fun onPageFinished(view: WebView?, url: String?) {
