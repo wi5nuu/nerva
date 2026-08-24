@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand -->
+    <color name="nerva_primary">#FF6B35</color>
+    <color name="nerva_primary_dark">#E55A2B</color>
+    <color name="nerva_primary_light">#FF8C5A</color>
+
+    <!-- Background -->
+    <color name="nerva_dark">#1A1A2E</color>
+    <color name="nerva_dark_blue">#16213E</color>
+    <color name="nerva_accent">#0F3460</color>
+
+    <!-- Semantic -->
+    <color name="nerva_success">#43A047</color>
+    <color name="nerva_error">#E53935</color>
+    <color name="nerva_warning">#FB8C00</color>
+    <color name="nerva_info">#1E88E5</color>
+    <color name="nerva_gold">#F59E0B</color>
+
+    <!-- Neutral -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="grey_100">#F5F5F5</color>
+    <color name="grey_300">#E0E0E0</color>
+    <color name="grey_500">#9E9E9E</color>
+    <color name="grey_700">#616161</color>
+    <color name="grey_900">#212121</color>
+
+    <!-- Text Colors -->
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#9E9E9E</color>
+
+    <!-- Alpha -->
+    <color name="transparent">#00000000</color>
+    <color name="black_alpha_20">#33000000</color>
+    <color name="black_alpha_50">#80000000</color>
+</resources>
