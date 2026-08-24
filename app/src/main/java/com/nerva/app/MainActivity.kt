@@ -441,9 +441,10 @@ private fun showErrorPage(title: String, message: String) {
         """.trimIndent()
         webView.loadDataWithBaseURL(homeUrl, errorHtml, "text/html", "UTF-8", null)
     }
-    private fun handleDeepLink(intent: Intent?) {
+private fun handleDeepLink(intent: Intent?) {
         val uri = intent?.data ?: return
-        if (uri.host == "nerva.app") {
+        // Handle both http and https schemes for nerva.app
+        if (uri.host == "nerva.app" && (uri.scheme == "http" || uri.scheme == "https")) {
             pendingDeepLink = uri.toString()
         }
     }
