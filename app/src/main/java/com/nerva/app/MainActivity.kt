@@ -199,12 +199,17 @@ settings.javaScriptEnabled = true
                     }
                 }
 
-                override fun onReceivedSslError(
+override fun onReceivedSslError(
                     view: WebView?,
                     handler: SslErrorHandler?,
                     error: SslError?
                 ) {
-                    handler?.proceed()
+                    // Security: Only proceed on SSL errors in debug builds
+                    if (isDebug) {
+                        handler?.proceed()
+                    } else {
+                        handler?.cancel()
+                    }
                 }
                 override fun shouldOverrideUrlLoading(
                     view: WebView?,
