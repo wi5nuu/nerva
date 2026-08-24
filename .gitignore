@@ -1,0 +1,43 @@
+# Gradle
+.gradle
+build/
+*/build/
+!gradlew
+!gradlew.bat
+!gradle/wrapper/
+
+# Local configuration
+local.properties
+keystore.properties
+*.jks
+*.keystore
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Android
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Test
+test-results/
+*.ec
+coverage/
+
+# Cache
+.caches/
