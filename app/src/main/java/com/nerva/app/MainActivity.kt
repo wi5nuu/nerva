@@ -188,7 +188,7 @@ CookieManager.getInstance().setAcceptCookie(true)
             loadingTimeoutHandler.removeCallbacks(loadingTimeoutRunnable)
         }
 
-        override fun onReceivedError(
+override fun onReceivedError(
             view: WebView?,
             request: WebResourceRequest?,
             error: WebResourceError?
@@ -199,11 +199,11 @@ CookieManager.getInstance().setAcceptCookie(true)
                 isShowingErrorPage = true
                 when (error?.errorCode) {
                     ERROR_HOST_LOOKUP, ERROR_CONNECT, ERROR_TIMEOUT ->
-                        showErrorPage("Tidak dapat terhubung ke server.", "Periksa koneksi internet Anda dan pastikan server menyala.")
+                        showErrorPage(getString(R.string.error_connection_failed), getString(R.string.error_connection_failed_detail))
                     ERROR_FILE_NOT_FOUND ->
-                        showErrorPage("Halaman tidak ditemukan.", "URL yang diminta tidak tersedia (404).")
+                        showErrorPage(getString(R.string.error_page_not_found), getString(R.string.error_page_not_found_detail))
                     else ->
-                        showErrorPage("Terjadi kesalahan.", "Kode: " + error?.errorCode + "\n" + (error?.description ?: "Unknown error"))
+                        showErrorPage(getString(R.string.error_generic), "Kode: " + error?.errorCode + "\n" + (error?.description ?: "Unknown error"))
                 }
             }
         }
@@ -216,12 +216,12 @@ override fun onReceivedHttpError(
                         loadingTimeoutHandler.removeCallbacks(loadingTimeoutRunnable)
                         val statusCode = errorResponse?.statusCode ?: 0
                         when {
-                            statusCode == 500 -> showErrorPage("Server Error (500)", "Server mengalami gangguan. Silakan coba lagi.")
-                            statusCode == 404 -> showErrorPage("Halaman Tidak Ditemukan (404)", "URL tidak tersedia di server.")
-                            statusCode == 403 -> showErrorPage("Akses Ditolak (403)", "Anda tidak memiliki izin untuk mengakses halaman ini.")
-                            statusCode == 401 -> showErrorPage("Tidak Terautentikasi (401)", "Sesi Anda telah berakhir. Silakan login kembali.")
-                            statusCode in 500..599 -> showErrorPage("Kesalahan Server ($statusCode)", "Server mengalami gangguan. Silakan coba lagi nanti.")
-                            statusCode in 400..499 -> showErrorPage("Kesalahan Klien ($statusCode)", "Permintaan tidak valid. Silakan periksa URL.")
+                            statusCode == 500 -> showErrorPage(getString(R.string.error_server_error), getString(R.string.error_server_error_detail))
+                            statusCode == 404 -> showErrorPage(getString(R.string.error_not_found), getString(R.string.error_not_found_detail))
+                            statusCode == 403 -> showErrorPage(getString(R.string.error_forbidden), getString(R.string.error_forbidden_detail))
+                            statusCode == 401 -> showErrorPage(getString(R.string.error_unauthorized), getString(R.string.error_unauthorized_detail))
+                            statusCode in 500..599 -> showErrorPage(getString(R.string.error_server_error_generic, statusCode), getString(R.string.error_server_error_generic_detail))
+                            statusCode in 400..499 -> showErrorPage(getString(R.string.error_client_error, statusCode), getString(R.string.error_client_error_detail))
                         }
                     }
                 }
@@ -337,7 +337,7 @@ private fun setupConnectivityListener() {
                 }
                 override fun onLost(network: android.net.Network) {
                     runOnUiThread {
-                        Toast.makeText(this@MainActivity, "Koneksi internet terputus.", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this@MainActivity, R.string.connection_lost_toast, Toast.LENGTH_SHORT).show()
                     }
                 }
             }
@@ -355,7 +355,7 @@ private fun setupBackHandler() {
                         finish()
                     } else {
                         lastBackPressTime = now
-                        Toast.makeText(this@MainActivity, "Tekan sekali lagi untuk keluar", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this@MainActivity, R.string.double_tap_exit_toast, Toast.LENGTH_SHORT).show()
                     }
                 }
             }
@@ -379,24 +379,23 @@ private fun setupBackHandler() {
         webView.loadUrl(targetUrl)
     }
 
-    private fun showLoadingTimeout() {
+private fun showLoadingTimeout() {
         if (!isPageLoaded) {
             isShowingErrorPage = true
-            showErrorPage("Waktu loading habis.", "Server tidak merespon dalam 30 detik. Periksa koneksi atau coba lagi.")
+            showErrorPage(getString(R.string.error_timeout_title), getString(R.string.error_timeout_message))
         }
     }
 
 private fun showNoConnectionDialog() {
         progressBar.visibility = View.GONE
         val dialog = AlertDialog.Builder(this)
-            .setTitle("Tidak Ada Koneksi")
-            .setMessage("Nerva memerlukan koneksi internet.\n\nPeriksa:\n" +
-                "\u2022 WiFi/data seluler aktif\n\u2022 Server menyala\n\u2022 URL benar")
-            .setPositiveButton("Coba Lagi") { _, _ ->
+            .setTitle(R.string.no_connection_title)
+            .setMessage(R.string.no_connection_message)
+            .setPositiveButton(R.string.retry_button) { _, _ ->
                 // Don't recurse - let connectivity listener handle reconnection
                 if (isNetworkAvailable()) loadHomeUrl()
             }
-            .setNegativeButton("Tutup Aplikasi") { _, _ -> finish() }
+            .setNegativeButton(R.string.close_app_button) { _, _ -> finish() }
             .setCancelable(false)
             .create()
         dialog.show()
@@ -488,7 +487,7 @@ inner class NervaBridge {
                 type = "text/plain"
                 putExtra(Intent.EXTRA_TEXT, text)
             }
-            startActivity(Intent.createChooser(shareIntent, "Bagikan melalui"))
+            startActivity(Intent.createChooser(shareIntent, getString(R.string.share_chooser_title)))
         }
 
         @JavascriptInterface
