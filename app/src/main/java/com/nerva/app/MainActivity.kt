@@ -234,7 +234,7 @@ override fun onReceivedSslError(
                 ): Boolean {
                     val url = request?.url?.toString() ?: return false
                     return when {
-                        url.endsWith(".apk") -> {
+                        url.lowercase().endsWith(".apk") -> {
                             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
                             true
                         }
