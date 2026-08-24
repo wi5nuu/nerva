@@ -460,7 +460,9 @@ inner class NervaBridge {
         @JavascriptInterface
         fun closeApp() {
             runOnUiThread {
-                finish()
+                if (!isFinishing && !isDestroyed) {
+                    finish()
+                }
             }
         }
 
